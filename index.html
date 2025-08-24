@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #display {
+            width: 200px;
+            height: 40px;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: right;
+            padding-right: 10px;
+            border: 1px solid #ccc;
+        }
+        .btn {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+            margin: 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>kunal Calculator</h1>
+    <input type="text" id="display" disabled />
+    <br/>
+    <button class="btn" onclick="appendNumber('1')">1</button>
+    <button class="btn" onclick="appendNumber('2')">2</button>
+    <button class="btn" onclick="appendNumber('3')">3</button>
+    <button class="btn" onclick="appendOperator('+')">+</button>
+    <button class="btn" onclick="backspace()">⌫</button>
+    <br/>
+    <button class="btn" onclick="appendNumber('4')">4</button>
+    <button class="btn" onclick="appendNumber('5')">5</button>
+    <button class="btn" onclick="appendNumber('6')">6</button>
+    <button class="btn" onclick="appendOperator('-')">-</button>
+    <br/>
+    <button class="btn" onclick="appendNumber('7')">7</button>
+    <button class="btn" onclick="appendNumber('8')">8</button>
+    <button class="btn" onclick="appendNumber('9')">9</button>
+    <button class="btn" onclick="appendOperator('*')">*</button>
+    <br/>
+    <button class="btn" onclick="clearDisplay()">C</button>
+    <button class="btn" onclick="appendNumber('0')">0</button>
+    <button class="btn" onclick="calculateResult()">=</button>
+    <button class="btn" onclick="appendOperator('/')">/</button>
+
+    <script>
+        let display = document.getElementById('display');
+
+function appendNumber(num) {
+    display.value += num;
+}
+
+function appendOperator(op) {
+    // last character should not be an operator
+    let lastChar = display.value.slice(-1);
+    if ("+-*/".includes(lastChar)) {
+        // replace last operator with new one
+        display.value = display.value.slice(0, -1) + op;
+    } else {
+        display.value += op;
+    }
+}
+
+function clearDisplay() {
+    display.value = '';
+}
+
+function calculateResult() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = 'Error';
+    }
+}
+function backspace() {
+    display.value = display.value.slice(0, -1);
+}
+document.addEventListener('keydown', function(event) {
+    const key = event.key;
+    if ((key >= '0' && key <= '9') || '+-*/.'.includes(key)) {
+        appendKey(key);
+    } else if (key === 'Enter') {
+        calculateResult();
+    } else if (key === 'Backspace') {
+        backspace();
+    } else if (key === 'Escape') {
+        clearDisplay();
+    }
+});
+
+function appendKey(key) {
+    let lastChar = display.value.slice(-1);
+    if ('+-*/'.includes(key)) {
+        if ('+-*/'.includes(lastChar)) {
+            display.value = display.value.slice(0, -1) + key;
+            return;
+        }
+    }
+    display.value += key;
+}
+    </script>
+</body>
+</html>
+
+<style>#calculator {
+    display: inline-block;
+    padding: 20px;
+    border: 2px solid #cc0066;
+    border-radius: 10px;
+    background-color: #ffe6f0;
+}
+
+#display {
+    width: 210px; /* thoda bada kar diya */
+    height: 50px;
+    font-size: 28px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+.btn {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    border-radius: 5px;
+    border: none;
+    background-color: #cc0066;
+    color: white;
+    margin: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn:hover {
+    background-color: #b30059;
+}
+</style>
